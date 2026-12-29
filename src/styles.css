@@ -62,8 +62,9 @@
 }
 
 :root {
-  --theme-color: #FF5C38;
-  --theme-hover: #E0492B;
+  --theme-color: #EF4444;
+  --theme-hover: #DC2626;
+  --theme-gradient: linear-gradient(110deg, #EF4444 0%, #FACC15 100%);
   --radius: 0.625rem;
   --background: oklch(1 0 0); /* White */
   --foreground: oklch(0.1 0 0); /* Almost Black */
@@ -71,19 +72,19 @@
   --card-foreground: oklch(0.1 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.1 0 0);
-  --primary: oklch(0.637 0.208 34); /* Lovable coral */
+  --primary: oklch(0.577 0.245 27); /* Red */
   --primary-foreground: oklch(1 0 0); /* White */
   --secondary: oklch(0.9 0 0); /* Light Gray */
   --secondary-foreground: oklch(0.1 0 0);
   --muted: oklch(0.95 0 0);
   --muted-foreground: oklch(0.4 0 0);
-  --accent: oklch(0.637 0.208 34); /* Lovable coral */
+  --accent: oklch(0.577 0.245 27); /* Red */
   --accent-foreground: oklch(1 0 0); /* White */
   --destructive: oklch(0.577 0.245 27);
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.9 0 0);
   --input: oklch(0.9 0 0);
-  --ring: oklch(0.637 0.208 34);
+  --ring: oklch(0.577 0.245 27);
   --chart-1: oklch(1 0 0);
   --chart-2: oklch(0.1 0 0);
   --chart-3: oklch(0.3 0 0);
@@ -100,8 +101,9 @@
 }
 
 .dark {
-  --theme-color: #FFFFFF;
-  --theme-hover: #E5E5E5;
+  --theme-color: #EF4444;
+  --theme-hover: #DC2626;
+  --theme-gradient: linear-gradient(110deg, #EF4444 0%, #FACC15 100%);
   --background: oklch(0 0 0); /* Pure Black */
   --foreground: oklch(1 0 0); /* White */
   --card: oklch(0.1 0 0); /* Dark Gray */
@@ -925,20 +927,20 @@ button:active {
   animation: notifDotEnter 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
 
-/* Solid theme-filled (coral) elements get white text */
+/* Theme fills use a red-to-yellow gradient with dark, readable text. */
 [class~="bg-[var(--theme-color)]"],
 [class~="bg-[var(--theme-color)]"] .text-white,
 [class~="bg-[var(--theme-color)]"] .text-foreground,
 .tiktok-btn-primary,
 .tiktok-btn-primary .text-white,
 .cinema-btn-outline:hover {
-  color: #ffffff !important;
+  color: #171717 !important;
 }
 
-/* Ensure icons/text on solid theme fills are white */
+/* Ensure icons/text on theme fills remain readable */
 [class~="bg-[var(--theme-color)]"] *,
 [class~="bg-[var(--theme-color)]"] svg {
-  color: #ffffff !important;
+  color: #171717 !important;
 }
 [class*="bg-purple-"],[class*="bg-emerald-"],[class*="bg-blue-"],[class*="bg-red-"],[class*="bg-orange-"],[class*="bg-amber-"],[class*="bg-pink-"],[class*="bg-rose-"],[class*="bg-indigo-"] {
   background-color: rgba(255, 255, 255, 0.1) !important;
@@ -949,7 +951,7 @@ button:active {
 
 /* =========================================================
    WHITE LOVABLE LIGHT THEME — global overrides
-   White background, near-black text, coral accent.
+   White background, near-black text, red-to-yellow accent.
    ========================================================= */
 
 /* Dark hardcoded surfaces -> light */
@@ -975,13 +977,18 @@ button:active {
   color: #0f0f0f !important;
 }
 
-/* Keep white text on solid coral theme fills (must come after the rule above) */
+/* Theme actions receive the shared red-to-yellow gradient. */
 [class~="bg-[var(--theme-color)]"],
 [class~="bg-[var(--theme-color)]"] *,
 [class~="bg-[var(--theme-color)]"] svg,
 .tiktok-btn-primary,
 .tiktok-btn-primary * {
-  color: #ffffff !important;
+  color: #171717 !important;
+}
+[class~="bg-[var(--theme-color)]"],
+.bg-primary,
+.tiktok-btn-primary {
+  background-image: var(--theme-gradient) !important;
 }
 
 /* White borders -> soft dark borders */
@@ -1068,16 +1075,16 @@ button:active {
   background: rgba(0, 0, 0, 0.06);
   border-color: var(--theme-color);
   box-shadow:
-    0 0 0 3px rgba(255, 92, 56, 0.25),
+    0 0 0 3px rgba(239, 68, 68, 0.25),
     inset 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 .apple-mesh-bg {
   background-color: #fafafa;
   background-image:
-    radial-gradient(at 10% 12%, rgba(255, 92, 56, 0.08) 0px, transparent 45%),
-    radial-gradient(at 90% 8%, rgba(255, 92, 56, 0.06) 0px, transparent 48%),
+    radial-gradient(at 10% 12%, rgba(239, 68, 68, 0.08) 0px, transparent 45%),
+    radial-gradient(at 90% 8%, rgba(239, 68, 68, 0.06) 0px, transparent 48%),
     radial-gradient(at 50% 50%, rgba(0, 0, 0, 0.03) 0px, transparent 55%),
-    radial-gradient(at 85% 85%, rgba(255, 92, 56, 0.05) 0px, transparent 48%),
+    radial-gradient(at 85% 85%, rgba(239, 68, 68, 0.05) 0px, transparent 48%),
     radial-gradient(at 15% 85%, rgba(0, 0, 0, 0.02) 0px, transparent 45%);
 }
 
@@ -1110,18 +1117,18 @@ button:active {
     inset 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 
-/* Story ring + glows -> coral on white */
+/* Story ring + glows -> red on white */
 @keyframes storyRingPulse {
   0%,
   100% {
     box-shadow:
       0 0 0 2px var(--theme-color),
-      0 0 0 4px rgba(255, 92, 56, 0.3);
+      0 0 0 4px rgba(239, 68, 68, 0.3);
   }
   50% {
     box-shadow:
       0 0 0 2px var(--theme-color),
-      0 0 0 6px rgba(255, 92, 56, 0.4);
+      0 0 0 6px rgba(239, 68, 68, 0.4);
   }
 }
 
@@ -1131,8 +1138,8 @@ button:active {
 .cinema-green-glow,
 .monsoon-glow {
   text-shadow:
-    0 0 12px rgba(255, 92, 56, 0.45),
-    0 0 24px rgba(255, 92, 56, 0.25);
+    0 0 12px rgba(239, 68, 68, 0.45),
+    0 0 24px rgba(239, 68, 68, 0.25);
 }
 
 .film-strip-border {
